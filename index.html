@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Interactive Spanish Alphabet Exam</title>
+<style>
+:root{
+  --bg:#ffffff;
+  --title:#1E3A8A;
+  --accent1:#4b7bfd;
+  --accent2:#6a11cb;
+  --card:#ffffff;
+  --green:#2e7d32;
+  --red:#d32f2f;
+  --muted:#6b7280;
+  --cell-shadow:0 6px 14px rgba(15,23,42,0.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; background:var(--bg); color:#000;}
+.container{max-width:1100px; margin:28px auto; padding:18px;}
+.panel{background:var(--card); border-radius:14px; padding:22px; box-shadow:0 12px 30px rgba(8,24,48,0.04); text-align:center;}
+h1{font-size:40px; color:var(--title);}
+input, textarea{padding:8px; border-radius:8px; border:1px solid #ccc; width:300px; margin-bottom:12px; font-size:16px;}
+.btn-start{background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:white; border:0; padding:12px 20px; border-radius:12px; font-weight:800; cursor:pointer; font-size:18px;}
+.quiz-bg{display:none; text-align:left; padding:28px; border-radius:14px;}
+.wordbank{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.wb-item{background:#f1f5f9; color:#0b1220; padding:8px 10px; border-radius:8px; font-weight:700; box-shadow:var(--cell-shadow)}
+.blank{display:inline-block; min-width:120px; padding:6px 8px; border-radius:8px; border:2px solid rgba(0,0,0,0.06); background:#fff; color:#000; font-weight:700; text-align:center; box-shadow:var(--cell-shadow)}
+.blank input{background:transparent; border:0; color:#000; outline:none; width:100%; font-weight:700; text-align:center}
+.options-row{display:flex; gap:10px; flex-wrap:wrap}
+.option{min-width:120px; padding:10px 12px; border-radius:10px; background:#fff; border:2px solid rgba(0,0,0,0.06); color:#000; cursor:pointer; font-weight:800; text-align:center; box-shadow:var(--cell-shadow);}
+.option.locked{cursor:default; opacity:0.9; pointer-events:none;}
+.option.correct{background: linear-gradient(180deg, rgba(46,125,50,0.12), rgba(46,125,50,0.06)); border-color: rgba(46,125,50,0.6); color:var(--green); transform:scale(1.02);}
+.option.wrong{background: linear-gradient(180deg, rgba(211,47,47,0.08), rgba(211,47,47,0.03)); border-color: rgba(211,47,47,0.6); color:var(--red);}
+textarea.open-text{width:100%; min-height:86px; border-radius:10px; padding:10px; border:2px solid rgba(0,0,0,0.06); background:#fff; color:#000; resize:vertical; font-weight:600; box-shadow:var(--cell-shadow);}
+#downloadPdf{margin-top:20px; padding:12px 20px; font-size:18px; border:none; border-radius:10px; background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:white; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Intro Screen -->
+  <div id="intro" class="panel">
+    <h1>Spanish Alphabet — Interactive Exam</h1>
+    <input type="text" id="school" placeholder="School Name"><br>
+    <input type="text" id="student" placeholder="Student Full Name"><br>
+    <input type="text" id="grade" placeholder="Grade"><br>
+    <p>Fill in the blanks using the word bank, choose the correct multiple-choice answers, and answer short questions. Press <strong>Start</strong> when you are ready.</p>
+    <button id="startBtn" class="btn-start">Start</button>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quizWrap" class="quiz-bg">
+    <!-- Student info will be prepended dynamically -->
+    <h2>Word Bank (use these words in English): silent, i, y, 27, ny, e</h2>
+    <div class="wordbank" id="wordBank">
+      <div class="wb-item">silent</div>
+      <div class="wb-item">i</div>
+      <div class="wb-item">y</div>
+      <div class="wb-item">27</div>
+      <div class="wb-item">ny</div>
+      <div class="wb-item">e</div>
+    </div>
+
+    <ol>
+      <li>The letter "ñ" in Spanish is pronounced like the <span class="blank"><input id="b1" type="text"></span> in the English word "canyon."</li>
+      <li>In Spanish, the letter "h" is always <span class="blank"><input id="b2" type="text"></span>.</li>
+      <li>The double "ll" in Spanish usually sounds like the <span class="blank"><input id="b3" type="text"></span> in "yes."</li>
+      <li>The letter "c" sounds like "s" when it comes before the vowels <span class="blank"><input id="b4a" type="text"></span> or <span class="blank"><input id="b4b" type="text"></span>.</li>
+      <li>The Spanish alphabet has <span class="blank"><input id="b5" type="text"></span> letters.</li>
+    </ol>
+
+    <h2>Multiple Choice</h2>
+    <div>
+      <p>6. What sound does the Spanish "j" usually make?</p>
+      <div class="options-row">
+        <div class="option" data-q="6" data-choice="A">a) Like the English "h" in "hello"</div>
+        <div class="option" data-q="6" data-choice="B">b) Like the "j" in "jam"</div>
+        <div class="option" data-q="6" data-choice="C">c) Like the "s" in "sun"</div>
+        <div class="option" data-q="6" data-choice="D">d) Like the "g" in "go"</div>
+      </div>
+    </div>
+    <div>
+      <p>7. Which letter is unique to the Spanish alphabet and not found in English?</p>
+      <div class="options-row">
+        <div class="option" data-q="7" data-choice="A">a) ñ</div>
+        <div class="option" data-q="7" data-choice="B">b) w</div>
+        <div class="option" data-q="7" data-choice="C">c) x</div>
+        <div class="option" data-q="7" data-choice="D">d) k</div>
+      </div>
+    </div>
+    <div>
+      <p>8. How is the letter "v" generally pronounced in Spanish?</p>
+      <div class="options-row">
+        <div class="option" data-q="8" data-choice="A">a) Like "b"</div>
+        <div class="option" data-q="8" data-choice="B">b) Like "v" in "van"</div>
+        <div class="option" data-q="8" data-choice="C">c) Like "f"</div>
+        <div class="option" data-q="8" data-choice="D">d) Like "p"</div>
+      </div>
+    </div>
+    <div>
+      <p>9. Which of the following pairs of letters can have both hard and soft sounds in Spanish?</p>
+      <div class="options-row">
+        <div class="option" data-q="9" data-choice="A">a) c and g</div>
+        <div class="option" data-q="9" data-choice="B">b) l and r</div>
+        <div class="option" data-q="9" data-choice="C">c) m and n</div>
+        <div class="option" data-q="9" data-choice="D">d) t and d</div>
+      </div>
+    </div>
+    <div>
+      <p>10. The letter "z" in Latin American Spanish is pronounced most like:</p>
+      <div class="options-row">
+        <div class="option" data-q="10" data-choice="A">a) "th" in "think"</div>
+        <div class="option" data-q="10" data-choice="B">b) "z" in "zebra"</div>
+        <div class="option" data-q="10" data-choice="C">c) "s" in "sun"</div>
+        <div class="option" data-q="10" data-choice="D">d) "j" in "joke"</div>
+      </div>
+    </div>
+
+    <h2>Short Answer</h2>
+    <div>
+      <p>11. Describe how you would pronounce the Spanish word "gente," and explain your answer.</p>
+      <textarea id="o11"></textarea>
+    </div>
+    <div>
+      <p>12. Why is it important to learn the different sounds of the Spanish alphabet when studying Spanish?</p>
+      <textarea id="o12"></textarea>
+    </div>
+    <div>
+      <p>13. Give an example of a Spanish word where the letter "h" is silent, and write the word.</p>
+      <textarea id="o13"></textarea>
+    </div>
+
+    <button id="submitBtn" class="btn-start">Submit</button>
+    <button id="downloadPdf">Download PDF</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const startBtn=document.getElementById('startBtn');
+const intro=document.getElementById('intro');
+const quizWrap=document.getElementById('quizWrap');
+const submitBtn=document.getElementById('submitBtn');
+const downloadPdf=document.getElementById('downloadPdf');
+
+const FILL_ANS={b1:'ny',b2:'silent',b3:'y',b4a:'i',b4b:'e',b5:'27'};
+const MC_KEYS={6:'A',7:'A',8:'A',9:'A',10:'C'};
+const OPEN_KEYS={11:['gente','h','g before e','g before i'],12:['pronunciation','understand','communication'],13:['hablar','hola','hombre']};
+
+function normalize(s){return String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim();}
+
+startBtn.addEventListener('click',()=>{
+  const school=document.getElementById('school').value.trim();
+  const student=document.getElementById('student').value.trim();
+  const grade=document.getElementById('grade').value.trim();
+  if(!school || !student || !grade){alert('Please enter school, student name and grade');return;}
+  // add student info inside quiz
+  let infoDiv = document.createElement('div');
+  infoDiv.id = 'studentInfo';
+  infoDiv.style.marginBottom='20px';
+  infoDiv.innerHTML = `<strong>School:</strong> ${school} &nbsp;&nbsp; <strong>Student:</strong> ${student} &nbsp;&nbsp; <strong>Grade:</strong> ${grade}`;
+  quizWrap.prepend(infoDiv);
+
+  intro.style.display='none';
+  quizWrap.style.display='block';
+});
+
+function attachMCHandlers(){
+  document.querySelectorAll('.option').forEach(opt=>{
+    opt.addEventListener('click',e=>{
+      const el=e.currentTarget;
+      const q=el.dataset.q;
+      if(el.parentElement.querySelector('.locked'))return;
+      el.classList.add('locked');
+      const choice=el.dataset.choice;
+      if(choice===MC_KEYS[q]) el.classList.add('correct');
+      else el.classList.add('wrong');
+    });
+  });
+}
+attachMCHandlers();
+
+submitBtn.addEventListener('click',()=>{
+  ['b1','b2','b3','b4a','b4b','b5'].forEach(id=>{
+    const val=normalize(document.getElementById(id).value);
+    const correct=FILL_ANS[id];
+    const el=document.getElementById(id);
+    if(val===correct) el.style.background='rgba(46,125,50,0.1)';
+    else el.style.background='rgba(211,47,47,0.1)';
+  });
+  ['o11','o12','o13'].forEach(id=>{
+    const val=normalize(document.getElementById(id).value);
+    const keys=OPEN_KEYS[id];
+    const el=document.getElementById(id);
+    let ok=false;
+    keys.forEach(k=>{if(val.includes(normalize(k))) ok=true;});
+    el.style.background=ok?'rgba(46,125,50,0.1)':'rgba(211,47,47,0.1)';
+  });
+});
+
+downloadPdf.addEventListener('click', async () => {
+  const canvas = await html2canvas(quizWrap);
+  const imgData = canvas.toDataURL('image/png');
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({
+    orientation: canvas.width > canvas.height ? 'landscape' : 'portrait',
+    unit: 'px',
+    format: [canvas.width, canvas.height],
+    userPassword: 'Education',
+    ownerPassword: 'Education'
+  });
+  pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+  pdf.save('Spanish_Alphabet_Exam.pdf');
+});
+</script>
+</body>
+</html>
